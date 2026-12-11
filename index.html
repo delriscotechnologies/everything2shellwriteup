@@ -69,8 +69,8 @@ section{padding-top:clamp(2.6rem,6vw,3.6rem)}
 .bridge{margin:2.6rem 0 0;font-style:italic;color:var(--muted)}
 </style>
   <section aria-labelledby="speed">
-    <div class="sh"><span class="lbl">[ ACT I — SPEED ]</span><h2 id="speed">The tools that don’t get bored</h2></div>
-    <p><strong>ARTEX</strong> is an open-source, multi-agent penetration testing framework published in July for authorized testing. A planner agent breaks a goal into small tasks, and worker agents run tools anyone who has opened Kali already knows: nmap, nuclei, ffuf, sqlmap. What it moved into software isn’t a technique — it’s the <strong>operator</strong>: deciding what to run next, and never getting bored.</p>
+    <div class="sh"><span class="lbl">[ ACT I: SPEED ]</span><h2 id="speed">The tools that don’t get bored</h2></div>
+    <p><strong>ARTEX</strong> is an open-source, multi-agent penetration testing framework published in July for authorized testing. A planner agent breaks a goal into small tasks, and worker agents run tools anyone who has opened Kali already knows: nmap, nuclei, ffuf, sqlmap. What it moved into software isn’t a technique. It’s the <strong>operator</strong>: deciding what to run next, and never getting bored.</p>
     <p>Attackers noticed. Storm-0940 used code adapted from it to spray 327 accounts, then tried sign-ins against more than 2,250 Microsoft 365 tenants through stolen ConnectWise app identities. Vapor Panda ran an AI-driven campaign across 200+ organizations in 11 days, with agents listing the machines that had no EDR sensor. The author deleted the repository on October 8, and by late November Intezer still counted 8,427 exposed consoles. When Qualys reviewed the code, the authorization-scope check had been removed, with the comment still sitting in the source.</p>
     <p>What bothers me isn’t that it’s clever. It’s that it removes a friction I used to count on: human patience. That thought comes with me when I close the laptop at night.</p>
   </section>
@@ -89,7 +89,7 @@ section{padding-top:clamp(2.6rem,6vw,3.6rem)}
 @media(max-width:600px){.cat thead{display:none}.cat tr{display:grid;padding-block:.7rem;border-bottom:1px solid var(--line)}.cat td{border:0;padding:.1rem 0}.cat td:nth-child(3),.st{line-height:1.6}}
 </style>
   <section aria-labelledby="wave">
-    <div class="sh"><span class="lbl">[ ACT II — 2SHELL ]</span><h2 id="wave">A new “2Shell” every week</h2></div>
+    <div class="sh"><span class="lbl">[ ACT II: 2SHELL ]</span><h2 id="wave">A new “2Shell” every week</h2></div>
     <p>It started in July with <strong>wp2shell</strong>, two WordPress core bugs that chained into unauthenticated code execution. The same month, Qualys disclosed <strong>RefluXFS</strong> (CVE-2026-64600), a race in Linux XFS that gives local root, present since kernel 4.11 in 2017 and found with Claude Mythos Preview. It’s local only and not in KEV, but it’s exactly the second step that turns a web shell into root. Then the names kept coming. These are the ones that stuck with me:</p>
     <table class="cat">
       <thead><tr><th>Name</th><th>What it is</th><th>Date</th><th>Status</th></tr></thead>
@@ -109,10 +109,10 @@ section{padding-top:clamp(2.6rem,6vw,3.6rem)}
   <p class="bridge">All of that runs on hours and days. The cryptography story runs on a different clock.</p>
 
   <section aria-labelledby="rsa">
-    <div class="sh"><span class="lbl">[ ACT III — CRYPTO ]</span><h2 id="rsa">The post-quantum question</h2></div>
+    <div class="sh"><span class="lbl">[ ACT III: CRYPTO ]</span><h2 id="rsa">The post-quantum question</h2></div>
     <p>Over the last weekend of November, the internet decided an AI lab had broken RSA-2048, and I’ll admit it got to me. It hadn’t happened. The results Anthropic published that Monday were about lattices, not RSA, and ONCD, NSA and CISA said there was no immediate, widespread threat. Still, the rumor pointed at a real deadline, and that deadline has always been quantum. A large enough quantum computer breaks RSA and elliptic curves outright, and adversaries can store encrypted traffic today to decrypt later. That’s why key exchange gets fixed first.</p>
     <p>The good news is that the replacements already exist. NIST finalized ML-KEM for key exchange, and ML-DSA and SLH-DSA for signatures, back in 2024. The deadlines exist too: NIST wants RSA and elliptic curves gone by 2035, U.S. federal systems have until the early 2030s, and Google is aiming for 2029. What most places still don’t have is a map of where all that old crypto actually lives.</p>
-    <p>The twist: the lattice results were a theoretical attack on the math behind ML-KEM and ML-DSA, the standards we’re migrating to. NIST reaffirmed them anyway, and eight large tech companies publicly backed the move. The lesson isn’t “don’t migrate.” It’s that the next migration will come too, so <strong>crypto-agility</strong> — swapping algorithms without rebuilding everything — matters as much as the algorithm.</p>
+    <p>The twist: the lattice results were a theoretical attack on the math behind ML-KEM and ML-DSA, the standards we’re migrating to. NIST reaffirmed them anyway, and eight large tech companies publicly backed the move. The lesson isn’t “don’t migrate.” It’s that the next migration will come too, so <strong>crypto-agility</strong> matters as much as the algorithm: being able to swap one out without rebuilding everything.</p>
   </section>
 
   <p class="bridge">Which brings me back to that feeling of opening the feed.</p>
@@ -123,7 +123,7 @@ footer span{font:400 .72rem/1.5 var(--mono);color:var(--muted)}
 @media print{.rail,.skip,.mast canvas{display:none}body{background:#fff;color:#222}.frame{border:0}h1,h2,strong,.lead{color:#111}.tl time,.st.hot,a{color:#1d5b5a}}
 </style>
   <section aria-labelledby="final">
-    <div class="sh"><span class="lbl">[ ACT IV — CLOSING ]</span><h2 id="final">Final Thoughts</h2></div>
+    <div class="sh"><span class="lbl">[ ACT IV: CLOSING ]</span><h2 id="final">Final Thoughts</h2></div>
     <p>For weeks it felt like every day brought something that would wreck us. Writing this, I noticed most of these stories end the same way: an old weakness, found faster. Old bugs in nginx and the kernel, old misconfigurations in identity, old patience problems in patching. That doesn’t make them smaller. Speed is the threat. But it means the boring things, like MFA, credential hygiene, patching what’s exploited and watching identity logs, matter more now, not less.</p>
     <p>There’s one more thing I can’t stop thinking about, because the speed that worries me in the feed is the same speed I enjoy everywhere else. These days it feels like almost anything can be done with AI. People connect a laptop running Claude Code to old hardware and bring it back to life. One owner got his 32-year-old Jeep Cherokee through California’s smog test with Claude Code, Codex and a $3 Arduino, on a car too old for any normal scan tool. Others point a Claude Code skill at raw CAN bus logs and reverse engineer signals that used to need deep expertise.</p>
     <p>Depending on who you ask, this is AI slop, the most exciting thing in years, something to stop or something to speed up. I see some truth in all four. This summer, a startup founder tried to vibe-code his own GTA 6 with a loop of AI agents before Rockstar shipped. Within days he had NPCs, traffic and an open world. The agents also built downtown Los Angeles for a game set in Florida. Rockstar says the real one was made without generative AI, and he ended up buying a PS5 to play it.</p>
