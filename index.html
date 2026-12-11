@@ -108,9 +108,8 @@ section{padding-top:clamp(2.6rem,6vw,3.6rem)}
 
   <section aria-labelledby="rsa">
     <div class="sh"><span class="lbl">[ ACT III: CRYPTO ]</span><h2 id="rsa">The post-quantum question</h2></div>
-    <p>And let’s not forget the post-quantum question. The NSA, OpenAI, Anthropic and even Elon Musk are all saying the same thing: upgrade your cryptography. Seriously, upgrade it.</p>
-    <p>Over the last weekend of November, the internet decided an AI lab had broken RSA-2048, and I’ll admit it got to me. It hadn’t. Anthropic’s results were about lattices, not RSA, and ONCD, NSA and CISA said the AI findings disclosed to them posed no immediate, widespread threat. But the rumor pointed at the real deadline: quantum. A big enough quantum computer breaks RSA and elliptic curves outright, and anything recorded today can be decrypted later. So how easy could this get a few years from now?</p>
-    <p>The replacements already exist (ML-KEM, ML-DSA and SLH-DSA, finalized by NIST in 2024), and so do the deadlines: 2035 for NIST, the early 2030s for U.S. federal systems, 2029 for Google. The twist is that Anthropic’s lattice work targeted the math behind ML-KEM and ML-DSA themselves. The cryptographers who reviewed it said neither standard is broken. The lesson isn’t “don’t migrate.” It’s <strong>crypto-agility</strong>: being able to swap algorithms without rebuilding everything, because this won’t be the last migration.</p>
+    <p>And let’s not forget the post-quantum question. The NSA, OpenAI, Anthropic and even Elon Musk are all saying the same thing: upgrade your cryptography. Seriously. The late-November rumor that an AI lab broke RSA-2048 got to me, and it was false (Anthropic’s results were about lattices), but it pointed at the real deadline: a big enough quantum computer breaks RSA and elliptic curves, and anything recorded today can be decrypted later.</p>
+    <p>The replacements already exist (ML-KEM, ML-DSA and SLH-DSA), and so do the deadlines: 2029 for Google, the early 2030s for U.S. federal systems, 2035 for NIST. The lesson is <strong>crypto-agility</strong>: being able to swap algorithms without rebuilding everything, because this won’t be the last migration.</p>
   </section>
 
   <p class="bridge">Which brings me back to that feeling of opening the feed.</p>
