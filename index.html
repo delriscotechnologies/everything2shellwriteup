@@ -57,7 +57,7 @@ section{padding-top:clamp(2.6rem,6vw,3.6rem)}
 </header>
 
 <main class="body" id="article"><article aria-labelledby="title">
-  <p class="lead">Since September, opening my feed has felt like waiting to see what’s going to ruin my week. One day it’s a new something2Shell. Then it’s a rumor that an AI lab broke RSA. Then it’s an open-source tool that runs a whole penetration test by itself, and a few weeks later threat actors are running it against real companies. Every story gets a name, a logo and a countdown, and every story looks brand new.</p>
+  <p class="lead">Since September, opening my feed has felt like waiting to see what’s going to ruin my week. One day it’s a new something2Shell. The next, RSA is “broken.” Then an open-source tool shows up that basically hacks on its own, with barely any human input. Every story gets a name, a logo and a countdown. Every story looks brand new.</p>
 
 <style>
 .tl{list-style:none;margin:1.2rem 0 1.4rem;padding:0}
@@ -71,10 +71,8 @@ section{padding-top:clamp(2.6rem,6vw,3.6rem)}
   <section aria-labelledby="speed">
     <div class="sh"><span class="lbl">[ ACT I: SPEED ]</span><h2 id="speed">A shootout in an elevator</h2></div>
     <p>AI is moving fast, and it isn’t slowing down. Some new tools make the job easier. Others feel like a shootout in an elevator: everyone packed in close, nobody knows who gets hit. <strong>ARTEX</strong> is that elevator.</p>
-    <p>It was built for authorized pentesting, and it doesn’t automate a technique. It automates the operator. Two Chinese APTs picked it up: one went after 2,250+ Microsoft 365 tenants, the other targeted 200+ organizations in 11 days. The author deleted the repo on October 8. Too late. The genie was out, and 8,427 consoles had been spotted online by late November.</p>
+    <p>It was built for authorized pentesting, and it doesn’t automate a technique. It automates the operator. Two Chinese APTs picked it up: one went after 2,250+ Microsoft 365 tenants, the other targeted 200+ organizations in 11 days. The author deleted the repo on October 8. Too late. The genie was out, and 8,427 consoles had been spotted online by late November. Who has a copy right now? Who knows. Basically anyone could, and if it isn’t the meta yet, it’s getting there.</p>
   </section>
-
-  <p class="bridge">The tools got faster. The bugs they could aim at kept arriving anyway.</p>
 
 <style>
 .cat{width:100%;margin:1rem 0 1.2rem;border-collapse:collapse;font-size:.86em;line-height:1.45}
@@ -89,7 +87,7 @@ section{padding-top:clamp(2.6rem,6vw,3.6rem)}
 </style>
   <section aria-labelledby="wave">
     <div class="sh"><span class="lbl">[ ACT II: 2SHELL ]</span><h2 id="wave">A new “2Shell” every week</h2></div>
-    <p>The wave actually started back in July with <strong>wp2shell</strong>, two WordPress core bugs that chained into unauthenticated code execution. The same month, Qualys disclosed <strong>RefluXFS</strong> (CVE-2026-64600), a race in Linux XFS that gives local root, present since kernel 4.11 in 2017 and found with Claude Mythos Preview. It’s local only and not in KEV, but it’s exactly the second step that turns a web shell into root. Then the names kept coming. These are the ones that stuck with me:</p>
+    <p>The wave actually started back in July with <strong>wp2shell</strong>, two WordPress core bugs that chained into unauthenticated code execution. The same month, Qualys disclosed <strong>RefluXFS</strong> (CVE-2026-64600), a race in Linux XFS that gives local root, present since kernel 4.11 in 2017 and found with Claude Mythos Preview. AI is helping us find vulnerabilities so we can patch them, which is great. How that information gets used and disclosed is another story, and it’s not always done the best way: PHP2Shell, for example, leaked before the patch was even out. Then the names kept coming. These are the ones that stuck with me:</p>
     <table class="cat">
       <thead><tr><th>Name</th><th>What it is</th><th>Date</th></tr></thead>
       <tbody>
@@ -101,17 +99,17 @@ section{padding-top:clamp(2.6rem,6vw,3.6rem)}
       </tbody>
     </table>
     <p>Watching that list grow week after week wears on you. Every time a new name drops, my first thought is the same: <em>“great, now we gotta patch it.”</em> Most of the time, once I actually read the advisory, the panic drops a few notches. Sometimes, like with NemesIIS, it doesn’t.</p>
-    <p>Impact-wise, it may be the worst one I’ve seen in my career. Microsoft patched it on December 8. Within hours, attackers running ARTEX were already hitting it, and a bigger wave followed once a public proof of concept and scanner templates showed up. Binary Defense counted more than <strong>4,000 ARTEX nodes</strong> doing mass exploitation. By the evening of December 10, Huntress had seen <strong>3,247 servers</strong> hit across about 2,945 organizations, while responders across the industry tracked web shells, Cobalt Strike, miners and attempted Mallox ransomware coming in behind.</p>
-    <p>That’s the part that scares me. Not the bug itself, but how fast a published exploit turned into agents scanning, probing and exploiting at a scale no human crew could match. Nobody wants to scare people into acting, so sometimes we’re too gentle with the message. But honestly, it’s pretty scary right now, and doing nothing is the wrong call. Shout out to Jarrett, Jeremy, Eric and Shane, and to every defender who had a long night (or week, or month, or year) because of this one. I hope you got some sleep.</p>
+    <p>Microsoft patched it on December 8, but plenty of servers weren’t patched yet, and by December 9 attackers running ARTEX were already hitting them. A bigger wave followed once a public proof of concept and scanner templates showed up. Binary Defense counted more than <strong>4,000 ARTEX nodes</strong> doing mass exploitation, and by the evening of December 10 Huntress had seen <strong>3,247 servers</strong> hit across about 2,945 organizations.</p>
     <p>Attackers are also stealing ASP.NET machine keys, and ToolShell already taught us that <strong>stolen machine keys survive the patch</strong>. If an IIS server was exposed, patch it, rotate its machine keys, restart IIS, and look for <code>w3wp.exe</code> spawning shells.</p>
-    <p>And while I was writing this, it happened again. On December 10, Microsoft shipped an emergency fix for <strong>CVE-2026-105519</strong>, a second exploited IIS bug in the same week. It’s narrower: it only matters if the app uses ASP.NET Forms authentication with configuration-based access restrictions. If that’s you, an unauthenticated request can get past your login, so patch now. It’s a separate update from the NemesIIS fix, so make sure both are installed.</p>
+    <p>What stands out to me isn’t the bug itself. It’s how fast a published exploit turned into agents scanning and exploiting at scale. Nobody wants to scare people into acting, but doing nothing is the wrong call. Shout out to Jarrett, Jeremy, Eric and Shane, and to every defender who had a long night because of this one. I hope you got some sleep.</p>
+    <h3 class="sub">While I was writing this, it happened again</h3>
+    <p>On December 10, Microsoft shipped an emergency fix for <strong>CVE-2026-105519</strong>, a second exploited IIS bug in the same week. It’s a path-equivalence flaw: IIS can be tricked into reading a URL differently than the app expects, so a crafted request slips past the access rules an ASP.NET app sets in its configuration. It only matters if the app uses Forms authentication with configuration-based restrictions, but if it does, an unauthenticated request can reach pages behind your login. It’s rated 8.1, it’s already being exploited, and CISA added it to KEV the same day. The fix is a Windows update, separate from the .NET Framework update for NemesIIS, so make sure both are installed.</p>
   </section>
-
-  <p class="bridge">All of that runs on hours and days. The cryptography story runs on a different clock.</p>
 
   <section aria-labelledby="rsa">
     <div class="sh"><span class="lbl">[ ACT III: CRYPTO ]</span><h2 id="rsa">The post-quantum question</h2></div>
-    <p>Over the last weekend of November, the internet decided an AI lab had broken RSA-2048, and I’ll admit it got to me. It hadn’t. Anthropic’s results were about lattices, not RSA, and ONCD, NSA and CISA said the AI findings disclosed to them posed no immediate, widespread threat. But the rumor pointed at the real deadline: quantum. A big enough quantum computer breaks RSA and elliptic curves outright, and anything recorded today can be decrypted later.</p>
+    <p>And let’s not forget the post-quantum question. The NSA, OpenAI, Anthropic and even Elon Musk are all saying the same thing: upgrade your cryptography. Seriously, upgrade it.</p>
+    <p>Over the last weekend of November, the internet decided an AI lab had broken RSA-2048, and I’ll admit it got to me. It hadn’t. Anthropic’s results were about lattices, not RSA, and ONCD, NSA and CISA said the AI findings disclosed to them posed no immediate, widespread threat. But the rumor pointed at the real deadline: quantum. A big enough quantum computer breaks RSA and elliptic curves outright, and anything recorded today can be decrypted later. So how easy could this get a few years from now?</p>
     <p>The replacements already exist (ML-KEM, ML-DSA and SLH-DSA, finalized by NIST in 2024), and so do the deadlines: 2035 for NIST, the early 2030s for U.S. federal systems, 2029 for Google. The twist is that Anthropic’s lattice work targeted the math behind ML-KEM and ML-DSA themselves. The cryptographers who reviewed it said neither standard is broken. The lesson isn’t “don’t migrate.” It’s <strong>crypto-agility</strong>: being able to swap algorithms without rebuilding everything, because this won’t be the last migration.</p>
   </section>
 
@@ -124,6 +122,7 @@ footer span{font:400 .72rem/1.5 var(--mono);color:var(--muted)}
 </style>
   <section aria-labelledby="final">
     <div class="sh"><span class="lbl">[ ACT IV: CLOSING ]</span><h2 id="final">Final Thoughts</h2></div>
+    <p>All these new vulnerabilities have taught me a lot: web servers, kernels, IIS, PHP, cryptography. They pushed me to stop being a one-trick pony and to understand topics that go way beyond security.</p>
     <p>For weeks it felt like every day brought something that would wreck us. Writing this, I noticed most of these stories end the same way: an old weakness, found faster. Old bugs in nginx and the kernel, old misconfigurations in identity, old patience problems in patching. That doesn’t make them smaller. Speed is the threat. But it means the boring things, like MFA, credential hygiene, patching what’s exploited and watching identity logs, matter more now, not less.</p>
     <p>There’s one more thing I can’t stop thinking about, because the speed that worries me in the feed is the same speed I enjoy everywhere else. These days it feels like almost anything can be done with AI. People connect a laptop running Claude Code to old hardware and bring it back to life. One owner got his 32-year-old Jeep Cherokee through California’s smog test with Claude Code, Codex and a $3 Arduino, on a car too old for any normal scan tool. Others point a Claude Code skill at raw CAN bus logs and reverse-engineer signals that used to need deep expertise.</p>
     <p>Depending on who you ask, this is AI slop, the most exciting thing in years, something to stop or something to speed up. I see some truth in all four. This summer, a startup founder tried to vibe-code his own GTA 6 with a loop of AI agents before Rockstar shipped. Within days he had NPCs, traffic and an open world. The agents also built downtown Los Angeles for a game set in Florida. Take-Two says the real one was made without generative AI, and now he’s buying a PS5 to play it.</p>
