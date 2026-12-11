@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://delriscotechnologies.github.io/everythingtoshellwriteup/">Full Write-Up</a>
+  <a href="https://delriscotechnologies.github.io/everything2shellwriteup/">Full Write-Up</a>
 </p>
 
 ---
